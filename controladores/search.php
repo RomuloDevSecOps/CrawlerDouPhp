@@ -36,7 +36,9 @@ if (is_null($_REQUEST['termo']) || $_REQUEST['termo'] == '') {                  
     $required = 'required=""';
 }
 
-$termo = '"'. $_REQUEST['termo'].'"';
+// $termo = '"'. $_REQUEST['termo'].'"';   // Perigoso: injeção de SQL
+// $termo = "\"{$_REQUEST['termo']}\"";    // para SQL: Isso evita a concatenação explícita.
+$termo = '"' . htmlspecialchars($_REQUEST['termo'], ENT_QUOTES, 'UTF-8') . '"';
 
 //echo "URL SENDO PASSADA: ".$termo.PHP_EOL;                                     // Mostrando o que foi digitado por meio do usu
 
